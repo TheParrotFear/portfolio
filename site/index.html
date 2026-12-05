@@ -76,6 +76,12 @@
   .info .links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
   .info .links .btn { padding: 11px 18px; font-size: .95rem; }
 
+  .sub-title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 64px 0 8px; }
+  .logo-panel { display: grid; place-items: center; }
+  .logo-panel img { width: 46%; max-width: 240px; height: auto; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
+  .logo-panel.rframe { background: radial-gradient(circle at 50% 40%, rgba(124,92,255,.25), transparent 60%), #0e0f14; }
+  .logo-panel.rtrack { background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.08), transparent 60%), #15171c; }
+
   /* Макет чату для бота */
   .chat { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 28px; background:
     radial-gradient(circle at 20% 10%, rgba(42,171,238,.18), transparent 50%), #0f1720; font-size: .9rem; }
@@ -139,7 +145,7 @@
   <div class="container">
     <div class="status">Відкритий до замовлень і роботи</div>
     <h1>Роблю <em>сайти, Telegram-боти</em> та веб-застосунки, які працюють на ваш бізнес</h1>
-    <p>Привіт, я Shad0wChas3. Створюю лендинги, ботів для запису та замовлень і невеликі веб-сервіси. Швидко, з адаптивом під телефон і з використанням сучасних AI-інструментів.</p>
+    <p>Привіт, я Shad0wChas3. Створюю лендинги, ботів для запису та замовлень, веб-сервіси і desktop-програми для обробки відео з AI. Швидко, з адаптивом під телефон і з використанням сучасних AI-інструментів.</p>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-main">Подивитися роботи</a>
       <a href="#contact" class="btn btn-line">Написати мені</a>
@@ -210,6 +216,45 @@
           </ul>
           <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Recharts</span></div>
           <div class="links"><a class="btn btn-main" href="gamanets/" target="_blank">Відкрити застосунок ↗</a></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub-title">Desktop-програми для VFX</h3>
+    <p class="section-sub">Власні програми для обробки відео з AI-моделями. Код закритий, демо покажу за запитом.</p>
+
+    <div class="projects">
+      <article class="project">
+        <div class="shot logo-panel rframe"><img src="img/rframe-logo.png" alt="Логотип RFRAME" loading="lazy"></div>
+        <div class="info">
+          <div class="kind">Desktop · AI-ротоскопінг</div>
+          <h3>RFRAME — AI-ротоскопінг і кеїнг</h3>
+          <p>Програма для Windows, яка відокремлює людину чи об'єкт від фону на відео за кілька кліків замість ручного ротоскопінгу кадр за кадром.</p>
+          <ul>
+            <li>Маска об'єкта по кліках і трекінг маски по всьому відео (SAM 2)</li>
+            <li>Кеїнг зеленого й синього фону, тонкі деталі на кшталт волосся (CorridorKey, ViTMatte, BiRefNet)</li>
+            <li>Трекінг камери та експорт сцени в Blender і DaVinci Resolve</li>
+            <li>Прискорення на відеокарті: DirectML, TensorRT на NVIDIA RTX</li>
+          </ul>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Qt 6</span><span class="tag">ONNX Runtime</span><span class="tag">FFmpeg</span><span class="tag">SAM 2</span></div>
+          <div class="links"><a class="btn btn-line" href="https://t.me/Shad0wChas3" target="_blank" rel="noopener">Демо за запитом ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot logo-panel rtrack"><img src="img/rtrack-logo.png" alt="Логотип RTRACK" loading="lazy"></div>
+        <div class="info">
+          <div class="kind">Desktop · трекінг камери</div>
+          <h3>RTRACK — 3D-трекінг камери</h3>
+          <p>VFX-трекер, який відновлює рух камери з відео, щоб вставляти 3D-графіку в реальні кадри.</p>
+          <ul>
+            <li>Автоматичний режим: пошук точок → трекінг → розрахунок камери → експорт</li>
+            <li>AI-трекінг точок (CoTracker3) із субпіксельним уточненням</li>
+            <li>Маски з RFRAME, щоб рухомі об'єкти не заважали трекінгу</li>
+            <li>Експорт в Alembic і USD для Blender та DaVinci Resolve, автотести точності</li>
+          </ul>
+          <div class="tags"><span class="tag">C++20</span><span class="tag">Dear ImGui</span><span class="tag">OpenGL</span><span class="tag">FFmpeg / NVDEC</span><span class="tag">ONNX Runtime</span></div>
+          <div class="links"><a class="btn btn-line" href="https://t.me/Shad0wChas3" target="_blank" rel="noopener">Демо за запитом ↗</a></div>
         </div>
       </article>
     </div>

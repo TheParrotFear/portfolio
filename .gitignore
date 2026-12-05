@@ -9,3 +9,5 @@ __pycache__/
 # Службові папки
 .claude/
 .vscode/
+# Чернетки
+work-ua.md
