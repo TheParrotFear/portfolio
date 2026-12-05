@@ -1,0 +1,11 @@
+# Секрети та локальні дані
+.env
+*.db
+*.log
+# Залежності та кеш
+node_modules/
+.venv/
+__pycache__/
+# Службові папки
+.claude/
+.vscode/

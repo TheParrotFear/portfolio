@@ -1,0 +1,18 @@
+# Портфоліо Shad0wChas3
+
+Живий сайт: **https://shad0wchas3-dev.netlify.app/**
+
+Демо-проєкти: сайти, Telegram-боти та веб-застосунки.
+
+| Проєкт | Що це | Стек | Демо |
+|---|---|---|---|
+| [`barbershop/`](barbershop/) | Лендинг барбершопу BLADE з формою запису | HTML, CSS, JavaScript | [відкрити](https://shad0wchas3-dev.netlify.app/barbershop/) |
+| [`telegram-bot/`](telegram-bot/) | Telegram-бот для запису клієнтів у барбершоп | Python, aiogram 3, SQLite | [@bladebarbershop11bot](https://t.me/bladebarbershop11bot) |
+| [`expense-app/`](expense-app/) | «Гаманець»: трекер особистих витрат з графіками | React, TypeScript, Vite, Recharts | [відкрити](https://shad0wchas3-dev.netlify.app/gamanets/) |
+| [`site/`](site/) | Сайт-портфоліо, яке зібрало все разом | HTML, CSS | [відкрити](https://shad0wchas3-dev.netlify.app/) |
+
+Як запустити кожен проєкт, описано в README всередині його папки.
+
+Усі проєкти демонстраційні, барбершоп BLADE вигаданий. Фото: [Unsplash](https://unsplash.com).
+
+Контакти: Telegram [@Shad0wChas3](https://t.me/Shad0wChas3)

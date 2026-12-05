@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLADE — барбершоп у Києві (демо)</title>
+<meta name="description" content="Демо-лендинг барбершопу: стрижки, гоління бороди, онлайн-запис.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --bg-2: #161616;
+    --card: #1c1c1c;
+    --line: #2a2a2a;
+    --text: #ececec;
+    --muted: #9a9a9a;
+    --gold: #c9a227;
+    --gold-2: #e3c158;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1140px, 92%); margin: 0 auto; }
+  h1, h2, h3 { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .02em; line-height: 1.1; }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .5rem; }
+  .eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
+  .section { padding: 96px 0; }
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+  .btn { display: inline-block; padding: 14px 30px; border-radius: 999px; font-weight: 600; border: 2px solid var(--gold); transition: .25s; cursor: pointer; font-size: 1rem; font-family: inherit; }
+  .btn-gold { background: var(--gold); color: #111; }
+  .btn-gold:hover { background: var(--gold-2); border-color: var(--gold-2); transform: translateY(-2px); }
+  .btn-ghost { color: var(--gold); background: transparent; }
+  .btn-ghost:hover { background: var(--gold); color: #111; }
+
+  /* Демо-плашка */
+  .demo-bar { background: var(--gold); color: #111; text-align: center; font-size: .85rem; padding: 6px 12px; font-weight: 500; }
+
+  /* Шапка */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(14,14,14,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { font-family: "Oswald", sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: .1em; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); font-weight: 500; transition: .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav .btn { padding: 10px 22px; }
+  .burger { display: none; background: none; border: 0; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+
+  /* Головний екран */
+  .hero { min-height: 88vh; display: flex; align-items: center; position: relative; overflow: hidden;
+    background: url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=80&auto=format&fit=crop") center/cover no-repeat, #121212; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 30%, rgba(14,14,14,.75) 60%, rgba(14,14,14,.35)); }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); margin: 16px 0 20px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); font-size: 1.15rem; margin-bottom: 36px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 48px; margin-top: 56px; flex-wrap: wrap; }
+  .hero-stats b { font-family: "Oswald", sans-serif; font-size: 2.2rem; color: var(--gold); display: block; line-height: 1; }
+  .hero-stats small { color: var(--muted); }
+  .pole { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: 90px; height: 380px; border-radius: 45px; z-index: 1;
+    background: repeating-linear-gradient(45deg, #c9a227 0 20px, #f2f2f2 20px 40px, #1c1c1c 40px 60px, #f2f2f2 60px 80px);
+    background-size: 100% 113px; animation: spin 2.5s linear infinite; box-shadow: 0 0 0 10px #1c1c1c, 0 0 60px rgba(201,162,39,.35); opacity: .9; }
+  @keyframes spin { to { background-position: 0 113px; } }
+
+  /* Послуги */
+  .services { background: var(--bg-2); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .service { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 0 24px; overflow: hidden; transition: .25s; }
+  .service > :not(img) { margin-left: 24px; margin-right: 24px; }
+  .service:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .service img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 20px; filter: saturate(.85); transition: .4s; }
+  .service:hover img { filter: none; }
+  .service h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .service p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+  .service .meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+  .price { font-family: "Oswald", sans-serif; font-size: 1.5rem; color: var(--gold); }
+  .time { color: var(--muted); font-size: .85rem; }
+
+  /* Чому ми */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .why-list { list-style: none; display: grid; gap: 22px; margin-top: 28px; }
+  .why-list li { display: flex; gap: 16px; }
+  .why-list .num { flex: 0 0 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: "Oswald", sans-serif; }
+  .why-list b { display: block; margin-bottom: 2px; }
+  .why-list span { color: var(--muted); font-size: .95rem; }
+  .why-visual { aspect-ratio: 4/5; border-radius: var(--radius); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .why-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .why-visual .badge { position: absolute; bottom: 24px; left: 24px; background: var(--gold); color: #111; padding: 12px 18px; border-radius: 10px; font-weight: 600; }
+
+  /* Майстри */
+  .masters { background: var(--bg-2); }
+  .masters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .master { text-align: center; }
+  .master img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--line); filter: grayscale(.6); transition: .4s; }
+  .master:hover img { filter: none; border-color: var(--gold); }
+  .master h3 { font-size: 1.2rem; }
+  .master p { color: var(--muted); font-size: .9rem; }
+
+  /* Галерея */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; }
+  .g-item { border-radius: var(--radius); border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 16px; font-weight: 600; position: relative; overflow: hidden; transition: .3s; background: #121212; }
+  .g-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+  .g-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.85)); }
+  .g-item span { position: relative; z-index: 1; }
+  .g-item:hover { border-color: var(--gold); }
+  .g-item:hover img { transform: scale(1.06); }
+  .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .g-item:nth-child(4) { grid-column: span 2; }
+
+  /* Відгуки */
+  .reviews { background: var(--bg-2); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .review { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 12px; }
+  .review p { color: #cfcfcf; margin-bottom: 16px; }
+  .review b { font-size: .95rem; }
+
+  /* Запис */
+  .booking-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 48px; }
+  .contacts { list-style: none; display: grid; gap: 18px; margin-top: 28px; }
+  .contacts li { display: flex; gap: 14px; color: var(--muted); }
+  .contacts li b { color: var(--text); display: block; }
+  form { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { font-size: .85rem; color: var(--muted); display: grid; gap: 6px; }
+  input, select { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
+  .form-note { font-size: .8rem; color: var(--muted); }
+  .success { display: none; background: rgba(201,162,39,.12); border: 1px solid var(--gold); color: var(--gold-2); padding: 16px; border-radius: 10px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Поява при скролі */
+  .reveal { opacity: 0; transform: translateY(30px); transition: .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Адаптив */
+  @media (max-width: 900px) {
+    .why-grid, .booking-wrap { grid-template-columns: 1fr; }
+    .booking-wrap { padding: 28px; }
+    .pole { display: none; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .g-item:nth-child(4) { grid-column: span 2; }
+  }
+  @media (max-width: 760px) {
+    .burger { display: block; }
+    .nav .btn { display: none; }
+    .nav-links { position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg-2); border-bottom: 1px solid var(--line); display: none; }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 16px 4%; }
+    .section { padding: 72px 0; }
+    .row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pole { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Демо-проєкт для портфоліо. Барбершоп вигаданий, запис не надсилається.</div>
+
+<header>
+  <nav class="container nav">
+    <a href="#" class="logo">BLA<span>DE</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Послуги</a></li>
+      <li><a href="#masters">Майстри</a></li>
+      <li><a href="#gallery">Роботи</a></li>
+      <li><a href="#reviews">Відгуки</a></li>
+      <li><a href="#booking">Контакти</a></li>
+    </ul>
+    <a href="#booking" class="btn btn-gold">Записатися</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="pole" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <div class="eyebrow">Барбершоп · Київ, Поділ</div>
+    <h1>Стрижка, після якої <span>впевненість</span></h1>
+    <p>Чоловічі стрижки, борода та гоління небезпечною бритвою. Без поспіху, з кавою та хорошою музикою.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-gold">Записатися онлайн</a>
+      <a href="#services" class="btn btn-ghost">Ціни</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>8+</b><small>років досвіду</small></div>
+      <div><b>4</b><small>майстри</small></div>
+      <div><b>4.9★</b><small>середня оцінка</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Що ми робимо</div>
+      <h2>Послуги та ціни</h2>
+      <p>Кожна послуга включає консультацію, миття голови та укладку.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?w=700&q=75&auto=format&fit=crop" alt="Барбер стриже клієнта"><h3>Чоловіча стрижка</h3><p>Класика чи фейд — підберемо форму під тип обличчя.</p><div class="meta"><span class="price">450 ₴</span><span class="time">45 хв</span></div></div>
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=700&q=75&auto=format&fit=crop" alt="Моделювання бороди ножицями"><h3>Моделювання бороди</h3><p>Форма, контур і догляд олією та бальзамом.</p><div class="meta"><span class="price">350 ₴</span><span class="time">30 хв</span></div></div>
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1761148438883-e34e0289a214?w=700&q=75&auto=format&fit=crop" alt="Гоління небезпечною бритвою"><h3>Королівське гоління</h3><p>Гарячий рушник і небезпечна бритва.</p><div class="meta"><span class="price">400 ₴</span><span class="time">40 хв</span></div></div>
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=75&auto=format&fit=crop" alt="Стрижка та борода"><h3>Комплекс</h3><p>Стрижка + борода. Найпопулярніша послуга.</p><div class="meta"><span class="price">700 ₴</span><span class="time">75 хв</span></div></div>
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1704072650662-76df3af134a7?w=700&q=75&auto=format&fit=crop" alt="Хлопчик у кріслі барбера"><h3>Дитяча стрижка</h3><p>Для хлопців до 12 років. З мультиками.</p><div class="meta"><span class="price">300 ₴</span><span class="time">30 хв</span></div></div>
+      <div class="service reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=75&auto=format&fit=crop" alt="Інструменти та засоби барбера"><h3>Камуфляж сивини</h3><p>Природний відтінок без ефекту фарбування.</p><div class="meta"><span class="price">400 ₴</span><span class="time">30 хв</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container why-grid">
+    <div class="reveal">
+      <div class="eyebrow">Чому BLADE</div>
+      <h2>Більше, ніж просто стрижка</h2>
+      <ul class="why-list">
+        <li><div class="num">01</div><div><b>Майстри з досвідом</b><span>Кожен барбер проходить навчання щороку.</span></div></li>
+        <li><div class="num">02</div><div><b>Запис без очікування</b><span>Приходиш на свій час — і одразу в крісло.</span></div></li>
+        <li><div class="num">03</div><div><b>Професійна косметика</b><span>Тільки перевірені засоби для волосся та бороди.</span></div></li>
+        <li><div class="num">04</div><div><b>Атмосфера</b><span>Кава, напої, приставка та хороша музика.</span></div></li>
+      </ul>
+    </div>
+    <div class="why-visual reveal">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?w=900&q=75&auto=format&fit=crop" alt="Інтер'єр барбершопу">
+      <div class="badge">Перший візит −15%</div>
+    </div>
+  </div>
+</section>
+
+<section class="section masters" id="masters">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Команда</div>
+      <h2>Наші майстри</h2>
+    </div>
+    <div class="masters-grid">
+      <div class="master reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1553521041-d168abd31de3?w=600&q=75&auto=format&fit=crop" alt="Майстер Олег"><h3>Олег</h3><p>Топ-барбер · фейди</p></div>
+      <div class="master reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1598524374912-6b0b0bab43dd?w=600&q=75&auto=format&fit=crop" alt="Майстер Андрій"><h3>Андрій</h3><p>Борода та гоління</p></div>
+      <div class="master reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1618049049816-43a00d5b0c3d?w=600&q=75&auto=format&fit=crop" alt="Майстер Денис"><h3>Денис</h3><p>Класичні стрижки</p></div>
+      <div class="master reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1627100232173-acf3733f02bc?w=600&q=75&auto=format&fit=crop" alt="Майстер Максим"><h3>Максим</h3><p>Дитячі та креативні</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Портфоліо</div>
+      <h2>Наші роботи</h2>
+    </div>
+    <div class="gallery reveal">
+      <div class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=1000&q=75&auto=format&fit=crop" alt="Стрижка ножицями"><span>Скін фейд</span></div>
+      <div class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&q=75&auto=format&fit=crop" alt="Корекція бороди"><span>Борода</span></div>
+      <div class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=600&q=75&auto=format&fit=crop" alt="Стрижка філіруючими ножицями"><span>Кроп</span></div>
+      <div class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=1000&q=75&auto=format&fit=crop" alt="Гоління"><span>Класика</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Відгуки</div>
+      <h2>Що кажуть клієнти</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>«Ходжу до Олега вже рік. Завжди рівно, швидко і з нормальною розмовою.»</p><b>Ігор</b></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>«Королівське гоління — це щось. Рекомендую хоч раз спробувати.»</p><b>Влад</b></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>«Привів сина, йому сподобалось більше, ніж мені. Повернемось.»</p><b>Сергій</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="container">
+    <div class="booking-wrap reveal">
+      <div>
+        <div class="eyebrow">Онлайн-запис</div>
+        <h2>Записатися</h2>
+        <p style="color:var(--muted)">Залиш заявку — адміністратор передзвонить протягом 15 хвилин і підтвердить час.</p>
+        <ul class="contacts">
+          <li>📍<div><b>Адреса</b>вул. Прикладна, 1, Київ</div></li>
+          <li>🕘<div><b>Графік</b>Щодня 09:00–21:00</div></li>
+          <li>📞<div><b>Телефон</b>+380 00 000 00 00</div></li>
+          <li>📷<div><b>Instagram</b>@blade.demo</div></li>
+        </ul>
+      </div>
+      <form id="bookingForm" novalidate>
+        <div class="row">
+          <label>Ім'я<input type="text" name="name" placeholder="Як до тебе звертатися" required></label>
+          <label>Телефон<input type="tel" name="phone" placeholder="+380" required></label>
+        </div>
+        <label>Послуга
+          <select name="service">
+            <option>Чоловіча стрижка — 450 ₴</option>
+            <option>Моделювання бороди — 350 ₴</option>
+            <option>Королівське гоління — 400 ₴</option>
+            <option selected>Комплекс — 700 ₴</option>
+            <option>Дитяча стрижка — 300 ₴</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Майстер
+            <select name="master"><option>Будь-який</option><option>Олег</option><option>Андрій</option><option>Денис</option><option>Максим</option></select>
+          </label>
+          <label>Дата<input type="date" name="date" id="dateInput"></label>
+        </div>
+        <button type="submit" class="btn btn-gold">Надіслати заявку</button>
+        <div class="success" id="success">✅ Дякуємо! Це демо, тому заявку ніде не збережено.</div>
+        <p class="form-note">Це демо-форма: дані нікуди не надсилаються.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2026 BLADE Barbershop · демо-проєкт</span>
+    <span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:var(--gold)">Unsplash</a> · Розробка: <span style="color:var(--gold)">Shad0wChas3</span></span>
+  </div>
+</footer>
+
+<script>
+  // Мобільне меню
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Анімація появи блоків
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Дата: не раніше сьогодні
+  const dateInput = document.getElementById('dateInput');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  dateInput.value = today;
+
+  // Форма (демо, без сервера)
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.elements['name'].value.trim();
+    const phone = form.elements['phone'].value.trim();
+    if (!name || phone.replace(/\D/g, '').length < 10) {
+      alert("Вкажи ім'я та коректний номер телефону");
+      return;
+    }
+    document.getElementById('success').style.display = 'block';
+    form.reset();
+    dateInput.value = today;
+  });
+</script>
+</body>
+</html>
