@@ -6,7 +6,7 @@ import { Session, useStore } from '@/lib/store';
 import { categoryById, colors } from '@/lib/theme';
 
 export default function StatsScreen() {
-  const { sessions, goalMinutes, deleteSession, addDemoData } = useStore();
+  const { sessions, goalMinutes, deleteSession, addDemoData, clearHistory } = useStore();
 
   const week = lastNDays(sessions, 7);
   const weekTotal = week.reduce((a, d) => a + d.minutes, 0);
@@ -23,17 +23,20 @@ export default function StatsScreen() {
     groups.set(k, [...(groups.get(k) ?? []), s]);
   }
 
-  function askDelete(s: Session) {
-    const go = () => deleteSession(s.id);
+  function confirmDelete(title: string, text: string, go: () => void) {
     if (Platform.OS === 'web') {
-      if (window.confirm('Видалити заняття?')) go();
+      if (window.confirm(title)) go();
     } else {
-      Alert.alert('Видалити заняття?', 'Його не можна буде відновити.', [
+      Alert.alert(title, text, [
         { text: 'Скасувати', style: 'cancel' },
         { text: 'Видалити', style: 'destructive', onPress: go },
       ]);
     }
   }
+
+  const askDelete = (s: Session) => confirmDelete('Видалити заняття?', 'Його не можна буде відновити.', () => deleteSession(s.id));
+  const askClear = () =>
+    confirmDelete('Очистити всю історію?', 'Усі заняття і статистика зникнуть. Ціль на день залишиться.', clearHistory);
 
   if (sessions.length === 0) {
     return (
@@ -117,6 +120,8 @@ export default function StatsScreen() {
           ))}
         </Card>
       ))}
+
+      <Button label="Очистити історію" icon="trash-outline" kind="danger" onPress={askClear} style={{ marginTop: 8 }} />
     </Screen>
   );
 }

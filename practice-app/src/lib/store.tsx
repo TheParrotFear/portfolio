@@ -37,6 +37,8 @@ type Api = State & {
   setGoalMinutes: (m: number) => void;
   setTimer: (t: RunningTimer | null) => void;
   addDemoData: () => void;
+  /** Видаляє всі заняття (і демо, і справжні) */
+  clearHistory: () => void;
   setOnboarded: () => void;
 };
 
@@ -100,6 +102,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setState((prev) => {
           save(KEYS.onboarded, true);
           return { ...prev, onboarded: true };
+        }),
+      clearHistory: () =>
+        setState((prev) => {
+          save(KEYS.sessions, []);
+          return { ...prev, sessions: [] };
         }),
       addDemoData: () =>
         setState((prev) => {
