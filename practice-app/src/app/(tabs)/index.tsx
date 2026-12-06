@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useEffect, useState } from 'react';
@@ -101,9 +102,15 @@ export default function PracticeScreen() {
   return (
     <Screen
       title="Репетиція"
+      subtitle="Взяв інструмент — запусти таймер. Так видно, скільки ти насправді займаєшся."
       right={
-        <View style={st.streak}>
-          <Text style={st.streakText}>🔥 {days}</Text>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          <View style={st.streak}>
+            <Text style={st.streakText}>🔥 {days}</Text>
+          </View>
+          <Pressable onPress={() => router.push('/welcome')} hitSlop={10} accessibilityLabel="Як це працює">
+            <Ionicons name="help-circle-outline" size={28} color={colors.muted} />
+          </Pressable>
         </View>
       }
     >
@@ -112,7 +119,7 @@ export default function PracticeScreen() {
         <Card>
           <View style={st.goalTop}>
             <Text style={st.goalLabel}>Сьогодні</Text>
-            <Text style={st.goalHint}>ціль {goalMinutes} хв · змінити</Text>
+            <Text style={st.goalHint}>ціль {goalMinutes} хв · натисни, щоб змінити</Text>
           </View>
           <Text style={st.goalValue}>
             {formatMinutes(todayMin)}
@@ -127,6 +134,7 @@ export default function PracticeScreen() {
       {/* Таймер */}
       <Card style={{ alignItems: 'center', gap: 18 }}>
         <Text style={[st.clock, running && { color: colors.accent }]}>{formatClock(seconds)}</Text>
+        <Text style={st.hint}>{timer ? (running ? 'Йде заняття' : 'Пауза') : 'Над чим працюєш?'}</Text>
 
         <View style={st.chips}>
           {CATEGORIES.map((c) => {
@@ -173,7 +181,7 @@ export default function PracticeScreen() {
       <SectionTitle>Заняття сьогодні</SectionTitle>
       <Card style={{ paddingVertical: 8 }}>
         {todaySessions.length === 0 ? (
-          <Text style={st.empty}>Ще нічого. Запусти таймер і зіграй хоч 10 хвилин 🎸</Text>
+          <Text style={st.empty}>Сьогодні ще не займався. Обери, над чим працюєш, і натисни «Почати заняття» 🎸</Text>
         ) : (
           todaySessions.map((s) => (
             <SessionRow
@@ -202,6 +210,7 @@ const st = StyleSheet.create({
   bar: { height: 10, borderRadius: 999, backgroundColor: colors.card2, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 999 },
   clock: { color: colors.text, fontSize: 72, fontWeight: '200', fontVariant: ['tabular-nums'], letterSpacing: -2, marginTop: 8 },
+  hint: { color: colors.muted, fontSize: 14, marginTop: -10 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card2 },
   chipText: { color: colors.muted, fontSize: 14, fontWeight: '600' },

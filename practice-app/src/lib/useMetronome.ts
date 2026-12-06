@@ -1,76 +1,92 @@
-import { useAudioPlayer } from 'expo-audio';
+import { AudioPlayer, useAudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { metronomeTrackUri } from './metronomeTrack';
+import { trackLayout } from './metronomeWav';
 
-const CLICK = require('../../assets/sounds/click.wav');
-const ACCENT = require('../../assets/sounds/accent.wav');
+/** Вмикає повтор доріжки (окрема функція, бо властивість плеєра змінюється напряму) */
+function startLooped(p: AudioPlayer, uri: string) {
+  p.replace({ uri });
+  p.loop = true;
+  p.play();
+}
 
 /**
- * Метроном. Кожен наступний удар рахується від моменту старту (а не від попереднього удару),
- * тому затримки таймерів не накопичуються і темп не «пливе».
+ * Метроном на зацикленій аудіодоріжці.
+ * Кліки вже розставлені всередині WAV-файлу, тому ритм рівний: його веде аудіосистема телефона.
+ * Підсвічування доль і вібрація рахуються з поточної позиції відтворення.
  */
 export function useMetronome(bpm: number, beatsPerBar: number, accentFirst: boolean) {
-  const click = useAudioPlayer(CLICK);
-  const accent = useAudioPlayer(ACCENT);
+  const player = useAudioPlayer(null);
   const [running, setRunning] = useState(false);
   const [beat, setBeat] = useState(-1);
 
-  // Актуальні налаштування для таймера (змінюються на ходу)
-  const cfg = useRef({ bpm, beatsPerBar, accentFirst });
-  useEffect(() => {
-    cfg.current = { bpm, beatsPerBar, accentFirst };
-  }, [bpm, beatsPerBar, accentFirst]);
+  const runningRef = useRef(false);
+  const beatSec = useRef(60 / bpm);
+  const beatsRef = useRef(beatsPerBar);
+  const lastBeat = useRef(-1);
+  const loadId = useRef(0);
 
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // anchor/count рахують час, beatNo — позицію в такті (не скидається при зміні темпу)
-  const sched = useRef({ anchor: 0, count: 0, bpm, beatNo: 0 });
-  const tickRef = useRef<() => void>(() => {});
+  const load = useCallback(
+    async (b: number, beats: number, accent: boolean) => {
+      const id = ++loadId.current;
+      const uri = await metronomeTrackUri(b, beats, accent);
+      // Поки файл готувався, могли знову змінити темп або натиснути «Стоп»
+      if (id !== loadId.current || !runningRef.current) return;
+      beatSec.current = trackLayout(b, beats).beatSec;
+      beatsRef.current = beats;
+      lastBeat.current = -1;
+      startLooped(player, uri);
+    },
+    [player],
+  );
 
+  // Цикл підсвічування: поки метроном іде, кожен кадр читаємо позицію плеєра
   useEffect(() => {
-    tickRef.current = () => {
-      const st = sched.current;
-      const c = cfg.current;
-      // Якщо темп змінили на ходу, перераховуємо сітку від поточного удару
-      if (st.bpm !== c.bpm) {
-        st.anchor = performance.now();
-        st.bpm = c.bpm;
-        st.count = 0;
+    if (!running) return;
+    let id = 0;
+    const loop = () => {
+      const t = player.currentTime;
+      if (player.playing && t >= 0) {
+        const index = Math.floor(t / beatSec.current + 0.02) % beatsRef.current;
+        if (index !== lastBeat.current) {
+          lastBeat.current = index;
+          setBeat(index);
+          Haptics.impactAsync(index === 0 ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        }
       }
-      const index = st.beatNo % c.beatsPerBar;
-      const strong = index === 0 && c.accentFirst;
-      const p = strong ? accent : click;
-      try {
-        p.seekTo(0);
-        p.play();
-      } catch {}
-      Haptics.impactAsync(strong ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-      setBeat(index);
-
-      st.beatNo++;
-      st.count++;
-      const next = st.anchor + (st.count * 60000) / st.bpm;
-      timeout.current = setTimeout(() => tickRef.current(), Math.max(0, next - performance.now()));
+      id = requestAnimationFrame(loop);
     };
-  }, [accent, click]);
-
-  const stop = useCallback(() => {
-    if (timeout.current) clearTimeout(timeout.current);
-    timeout.current = null;
-    setRunning(false);
-    setBeat(-1);
-  }, []);
+    id = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(id);
+  }, [running, player]);
 
   const start = useCallback(() => {
-    if (timeout.current) clearTimeout(timeout.current);
-    sched.current = { anchor: performance.now(), count: 0, bpm: cfg.current.bpm, beatNo: 0 };
+    runningRef.current = true;
     setRunning(true);
-    tickRef.current();
-  }, []);
+    load(bpm, beatsPerBar, accentFirst);
+  }, [load, bpm, beatsPerBar, accentFirst]);
 
-  // Зупиняємо, коли екран закривається
+  const stop = useCallback(() => {
+    runningRef.current = false;
+    loadId.current++;
+    try {
+      player.pause();
+    } catch {}
+    setRunning(false);
+    setBeat(-1);
+  }, [player]);
+
+  // Змінили темп, розмір чи акцент на ходу: перезапускаємо доріжку (з невеликою затримкою, щоб не смикати на кожне натискання)
+  useEffect(() => {
+    if (!runningRef.current) return;
+    const t = setTimeout(() => load(bpm, beatsPerBar, accentFirst), 250);
+    return () => clearTimeout(t);
+  }, [bpm, beatsPerBar, accentFirst, load]);
+
   useEffect(
     () => () => {
-      if (timeout.current) clearTimeout(timeout.current);
+      runningRef.current = false;
     },
     [],
   );

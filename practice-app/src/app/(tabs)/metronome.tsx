@@ -77,7 +77,7 @@ export default function MetronomeScreen() {
   }
 
   return (
-    <Screen title="Метроном">
+    <Screen title="Метроном" subtitle="Рівний клік для відпрацювання темпу. Продовжує грати, навіть якщо перейдеш на іншу вкладку.">
       <Card style={{ alignItems: 'center', gap: 6, paddingVertical: 28 }}>
         {/* Удари такту */}
         <View style={st.dots}>

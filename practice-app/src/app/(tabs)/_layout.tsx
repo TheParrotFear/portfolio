@@ -1,8 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
+import { useStore } from '@/lib/store';
 import { colors } from '@/lib/theme';
 
 export default function TabLayout() {
+  const { onboarded } = useStore();
+  // Перший запуск: спочатку пояснюємо, що це за застосунок
+  if (!onboarded) return <Redirect href="/welcome" />;
+
   return (
     <Tabs
       screenOptions={{

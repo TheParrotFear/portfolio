@@ -27,6 +27,8 @@ type State = {
   sessions: Session[];
   goalMinutes: number;
   timer: RunningTimer | null;
+  /** Чи бачив користувач вітальний екран */
+  onboarded: boolean;
 };
 
 type Api = State & {
@@ -35,9 +37,10 @@ type Api = State & {
   setGoalMinutes: (m: number) => void;
   setTimer: (t: RunningTimer | null) => void;
   addDemoData: () => void;
+  setOnboarded: () => void;
 };
 
-const KEYS = { sessions: 'practice:sessions', goal: 'practice:goal', timer: 'practice:timer' };
+const KEYS = { sessions: 'practice:sessions', goal: 'practice:goal', timer: 'practice:timer', onboarded: 'practice:onboarded' };
 
 const Ctx = createContext<Api | null>(null);
 
@@ -61,6 +64,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     sessions: readJson<Session[]>(KEYS.sessions, []),
     goalMinutes: readJson<number>(KEYS.goal, 30),
     timer: readJson<RunningTimer | null>(KEYS.timer, null),
+    onboarded: readJson<boolean>(KEYS.onboarded, false),
   }));
 
   const save = useCallback((key: string, value: unknown) => {
@@ -91,6 +95,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setState((prev) => {
           save(KEYS.timer, timer);
           return { ...prev, timer };
+        }),
+      setOnboarded: () =>
+        setState((prev) => {
+          save(KEYS.onboarded, true);
+          return { ...prev, onboarded: true };
         }),
       addDemoData: () =>
         setState((prev) => {

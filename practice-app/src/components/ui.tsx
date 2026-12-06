@@ -6,7 +6,7 @@ import { categoryById, colors, radius } from '@/lib/theme';
 import { formatMinutes, formatTime } from '@/lib/dates';
 import type { Session } from '@/lib/store';
 
-export function Screen({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
+export function Screen({ title, subtitle, right, children }: { title: string; subtitle?: string; right?: ReactNode; children: ReactNode }) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={['top']}>
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
@@ -14,6 +14,7 @@ export function Screen({ title, right, children }: { title: string; right?: Reac
           <Text style={s.title}>{title}</Text>
           {right}
         </View>
+        {subtitle && <Text style={s.subtitle}>{subtitle}</Text>}
         {children}
       </ScrollView>
     </SafeAreaView>
@@ -67,6 +68,7 @@ export const s = StyleSheet.create({
   scroll: { padding: 20, paddingBottom: 40, gap: 16, maxWidth: 640, width: '100%', alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
   title: { color: colors.text, fontSize: 32, fontWeight: '800', letterSpacing: -0.5 },
+  subtitle: { color: colors.muted, fontSize: 15, lineHeight: 21, marginTop: -8 },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: 20, borderWidth: 1, borderColor: colors.line },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 16, paddingHorizontal: 20, borderRadius: radius.md },
   btnMain: { backgroundColor: colors.accent },

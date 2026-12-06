@@ -49,7 +49,7 @@ export default function StatsScreen() {
   }
 
   return (
-    <Screen title="Статистика">
+    <Screen title="Статистика" subtitle="Скільки ти граєш і на що йде час. Добре видно, що ти відкладаєш.">
       <View style={st.tiles}>
         <Card style={st.tile}>
           <Text style={st.tileValue}>🔥 {streak(sessions)}</Text>
