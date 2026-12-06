@@ -14,3 +14,5 @@ work-ua.md
 site.zip
 resume/
 freelancehunt/
+# Шрифти й картинки веб-збірки «Репетиції» (Expo кладе їх у папку node_modules)
+!site/repetytsiia/assets/node_modules/
