@@ -9,6 +9,7 @@
 | [`barbershop/`](barbershop/) | Лендинг барбершопу BLADE з формою запису | HTML, CSS, JavaScript | [відкрити](https://shad0wchas3-dev.netlify.app/barbershop/) |
 | [`telegram-bot/`](telegram-bot/) | Telegram-бот для запису клієнтів у барбершоп | Python, aiogram 3, SQLite | [@bladebarbershop11bot](https://t.me/bladebarbershop11bot) |
 | [`expense-app/`](expense-app/) | «Гаманець»: трекер особистих витрат з графіками | React, TypeScript, Vite, Recharts | [відкрити](https://shad0wchas3-dev.netlify.app/gamanets/) |
+| [`practice-app/`](practice-app/) | «Репетиція»: мобільний застосунок для музикантів (таймер занять, метроном, статистика) | Expo, React Native, TypeScript | Expo Go |
 | [`site/`](site/) | Сайт-портфоліо, яке зібрало все разом | HTML, CSS | [відкрити](https://shad0wchas3-dev.netlify.app/) |
 
 Як запустити кожен проєкт, описано в README всередині його папки.
